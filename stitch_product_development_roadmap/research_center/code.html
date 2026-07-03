@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Research Center | Sentinel Core</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e5e2e1",
+                        "surface-container-highest": "#353535",
+                        "surface-tint": "#c8c5cc",
+                        "inverse-primary": "#5e5e63",
+                        "on-primary-fixed-variant": "#47464c",
+                        "on-tertiary-container": "#958b83",
+                        "on-secondary-fixed": "#410005",
+                        "surface-variant": "#353535",
+                        "tertiary": "#d0c5bb",
+                        "error-container": "#93000a",
+                        "secondary": "#ffb3af",
+                        "background": "#131313",
+                        "tertiary-fixed-dim": "#d0c5bb",
+                        "surface-bright": "#393939",
+                        "outline": "#919095",
+                        "primary-fixed": "#e4e1e8",
+                        "on-secondary-container": "#ffb3af",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#ffb3af",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#930018",
+                        "on-secondary": "#68000e",
+                        "on-primary-container": "#8e8d93",
+                        "inverse-on-surface": "#313030",
+                        "on-error-container": "#ffdad6",
+                        "malicious": "#F5454B",
+                        "on-tertiary": "#362f29",
+                        "inverse-surface": "#e5e2e1",
+                        "text-secondary": "#A6A6A6",
+                        "error": "#ffb4ab",
+                        "info": "#00B8D9",
+                        "primary": "#c8c5cc",
+                        "tertiary-fixed": "#ece0d7",
+                        "on-tertiary-fixed": "#201b15",
+                        "tertiary-container": "#2b251f",
+                        "primary-fixed-dim": "#c8c5cc",
+                        "on-primary-fixed": "#1b1b20",
+                        "safe": "#36B37E",
+                        "secondary-container": "#a9001e",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-dim": "#131313",
+                        "on-primary": "#303035",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#ffdad7",
+                        "on-tertiary-fixed-variant": "#4d453f",
+                        "primary-container": "#26262b",
+                        "on-error": "#690005",
+                        "outline-variant": "#47464b",
+                        "suspicious": "#FFAB00",
+                        "text-primary": "#FFFFFF",
+                        "surface": "#131313",
+                        "surface-container": "#20201f",
+                        "surface-elevated": "#2E2E33",
+                        "on-surface-variant": "#c8c5cb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "row-height-standard": "48px",
+                        "row-height-dense": "32px",
+                        "container-margin": "24px",
+                        "unit": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-code": ["JetBrains Mono"],
+                        "body-md": ["Hanken Grotesk"],
+                        "title-sm": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-code": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #333338; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #47464b; }
+        
+        @keyframes pulse-line {
+            0% { transform: scaleY(0.5); opacity: 0.3; }
+            50% { transform: scaleY(1.2); opacity: 1; }
+            100% { transform: scaleY(0.5); opacity: 0.3; }
+        }
+        .pulse-bar { animation: pulse-line 2s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface-container text-primary font-headline-md text-headline-md w-full h-row-height-standard border-b border-outline-variant flex items-center justify-between px-gutter sticky top-0 z-50">
+<div class="flex items-center gap-gutter">
+<span class="font-display-lg text-display-lg text-primary uppercase tracking-tighter">Sentinel Core</span>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<h1 class="font-headline-md text-headline-md text-text-primary">Research Center</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center bg-surface-container-low px-3 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-text-secondary mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64 text-on-surface" placeholder="Search Intel Database..." type="text"/>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-bright transition-colors p-1" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-bright transition-colors p-1" data-icon="sensors">sensors</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-bright transition-colors p-1" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-48px)]">
+<!-- SideNavBar -->
+<nav class="bg-surface-dim text-primary font-label-caps text-label-caps h-screen w-64 flex flex-col border-r border-outline-variant fixed left-0 top-0 h-full py-4 z-40 mt-row-height-standard">
+<div class="px-4 mb-8">
+<div class="flex items-center gap-3 p-2 rounded bg-surface-container-high border border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<div>
+<p class="font-title-sm text-text-primary leading-none mb-1">System Operator</p>
+<p class="font-label-caps text-text-secondary">SOC Tier 3</p>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container-highest text-text-primary border-l-4 border-secondary transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="search_insight">search_insights</span>
+<span>Research</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Threat Groups</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span>Archive</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>AI Assistant</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-on-surface-variant hover:bg-surface-container-high transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<div class="px-2 mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span>Logs</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="ml-64 flex-1 overflow-y-auto bg-background p-gutter">
+<!-- Live Operation Pulse & Header Section -->
+<div class="grid grid-cols-12 gap-gutter mb-gutter">
+<div class="col-span-8 bg-surface-container border border-outline-variant p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-text-primary mb-1">Global Threat Landscape</h2>
+<p class="text-body-sm text-text-secondary uppercase tracking-widest">Active Operations Frequency Pulse</p>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container-highest border border-outline-variant text-label-caps text-primary">LIVE MONITORING</span>
+<span class="px-2 py-1 bg-secondary-container text-secondary text-label-caps animate-pulse">CRITICAL INTEL</span>
+</div>
+</div>
+<div class="h-32 flex items-end justify-between gap-1 px-2">
+<!-- Pulse Bars -->
+<div class="pulse-bar w-full bg-malicious/40" style="height: 40%; animation-delay: 0.1s"></div>
+<div class="pulse-bar w-full bg-malicious/60" style="height: 60%; animation-delay: 0.3s"></div>
+<div class="pulse-bar w-full bg-malicious/20" style="height: 30%; animation-delay: 0.5s"></div>
+<div class="pulse-bar w-full bg-secondary" style="height: 80%; animation-delay: 0.2s"></div>
+<div class="pulse-bar w-full bg-malicious/50" style="height: 50%; animation-delay: 0.7s"></div>
+<div class="pulse-bar w-full bg-malicious/80" style="height: 90%; animation-delay: 0.4s"></div>
+<div class="pulse-bar w-full bg-secondary/40" style="height: 45%; animation-delay: 0.9s"></div>
+<div class="pulse-bar w-full bg-malicious" style="height: 70%; animation-delay: 0.1s"></div>
+<div class="pulse-bar w-full bg-malicious/30" style="height: 20%; animation-delay: 0.6s"></div>
+<div class="pulse-bar w-full bg-secondary" style="height: 100%; animation-delay: 0.3s"></div>
+<div class="pulse-bar w-full bg-malicious/60" style="height: 55%; animation-delay: 0.8s"></div>
+<div class="pulse-bar w-full bg-malicious/90" style="height: 85%; animation-delay: 0.2s"></div>
+<div class="pulse-bar w-full bg-secondary/70" style="height: 65%; animation-delay: 0.5s"></div>
+<div class="pulse-bar w-full bg-malicious" style="height: 75%; animation-delay: 0.7s"></div>
+</div>
+</div>
+<div class="col-span-4 bg-surface-container border border-outline-variant p-4">
+<h3 class="font-title-sm text-text-primary mb-4 border-b border-outline-variant pb-2">Top Vectors (24h)</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-label-code">Spear Phishing</span>
+<span class="text-body-sm font-label-code text-malicious">42%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-malicious h-1" style="width: 42%"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-label-code">Supply Chain</span>
+<span class="text-body-sm font-label-code text-suspicious">28%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-suspicious h-1" style="width: 28%"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-label-code">Ransomware-as-a-Service</span>
+<span class="text-body-sm font-label-code text-info">15%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-info h-1" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Adversary Grid -->
+<div class="mb-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-text-primary">Adversary Profiles</h2>
+<span class="font-label-caps text-text-secondary">32 Active Threat Groups Tracked</span>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container-highest border border-outline-variant text-label-caps text-on-surface-variant hover:bg-surface-bright">ALL GROUPS</button>
+<button class="px-3 py-1 bg-surface-container-highest border border-outline-variant text-label-caps text-on-surface-variant hover:bg-surface-bright">APT</button>
+<button class="px-3 py-1 bg-surface-container-highest border border-outline-variant text-label-caps text-on-surface-variant hover:bg-surface-bright">E-CRIME</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Lazarus Group Card -->
+<div class="bg-surface-container border border-outline-variant hover:border-secondary transition-colors group cursor-pointer">
+<div class="h-24 bg-surface-container-highest overflow-hidden relative">
+<div class="w-full h-full opacity-40 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic, high-contrast digital art piece representing a shadowy cyber-espionage group. The aesthetic is dark midnight with subtle red accents, featuring abstract geometric patterns and data streams. The lighting is low-key with a dramatic red glow, evoking a sense of clandestine high-stakes digital operations in a futuristic command center." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjq1_iRXYbEsR0nHSwSCuIl2UNw6wEds7SamWLrOGhE7elyba-82lyg9TTL16Jqy7Cj50HHodgZl_vJUyvhl0k5Anr54lRG4GGScN2lV6Vq3AFmhtf9bGUU5zkmFdTu7HGpZfTxhs0JshxSN353TrjL5khqCaYPTqPEJwQXzYEslcrUPEK-e3RChIsPjDE_rOVAXCnAw8iKsQf2Q21c3fuAxgOpwrHIlDlPDaGhME214vytYCqa2knI32e7wVvTV7iU1D2FL2ExGDN')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-2 left-4">
+<div class="px-2 py-0.5 bg-malicious text-white text-[10px] font-bold inline-block mb-1">CRITICAL THREAT</div>
+<h3 class="font-headline-md text-headline-md text-text-primary">Lazarus Group</h3>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-center mb-4">
+<span class="text-label-caps text-text-secondary">APT 38 / HIDDEN COBRA</span>
+<span class="text-label-caps text-safe">ESTABLISHED 2009</span>
+</div>
+<div class="space-y-4">
+<div>
+<p class="text-label-caps text-primary mb-1">PRIMARY TTPs</p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">Spear Phishing</span>
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">Crypto-Stealing</span>
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">Wipers</span>
+</div>
+</div>
+<div>
+<p class="text-label-caps text-primary mb-1">RECENT ACTIVITY</p>
+<p class="text-body-sm text-on-surface-variant italic">Targeting global decentralized finance (DeFi) protocols via malicious NPM packages.</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">US</div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">KR</div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">JP</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-secondary">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Fancy Bear Card -->
+<div class="bg-surface-container border border-outline-variant hover:border-secondary transition-colors group cursor-pointer">
+<div class="h-24 bg-surface-container-highest overflow-hidden relative">
+<div class="w-full h-full opacity-40 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A dark, sophisticated digital illustration representing a high-level state-sponsored adversary. The scene is dominated by deep charcoal and electric blue highlights. It depicts abstract circuit pathways resembling a bear's silhouette amidst a storm of digital particles. The mood is clinical, cold, and authoritative, consistent with a high-stakes security operations center aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVFJXB0jRCbGglnE95IQ3WN3BmDRUoAjkEl7gUWSFF8BMBf4KSzmpRlxuDV938sz79KvAEpRelM8TNJQR9ZLl0XarVqqfzOjSdtcHues285LguYJ3UL8ZNLxRDYbZ5fOj2XSeLsAn4e-R-_G3nM9ITe4eFiyWZn7b_9Z44ueErvrwm3WS5jOYj_EKRgM_z_rn5WPNgKs16NEAFnHHGaN9gpBlKoIyuJGVhgEIg8WhR1pM2I5gkfsgDBed0AId9W6wSiSScPguv-Qsh')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-2 left-4">
+<div class="px-2 py-0.5 bg-malicious text-white text-[10px] font-bold inline-block mb-1">APT 28</div>
+<h3 class="font-headline-md text-headline-md text-text-primary">Fancy Bear</h3>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-center mb-4">
+<span class="text-label-caps text-text-secondary">STRONTIUM / SEDNIT</span>
+<span class="text-label-caps text-safe">ESTABLISHED 2004</span>
+</div>
+<div class="space-y-4">
+<div>
+<p class="text-label-caps text-primary mb-1">PRIMARY TTPs</p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">Zero-Day Exploits</span>
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">X-Tunnel</span>
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">Credential Harvesting</span>
+</div>
+</div>
+<div>
+<p class="text-label-caps text-primary mb-1">RECENT ACTIVITY</p>
+<p class="text-body-sm text-on-surface-variant italic">Active campaign targeting European diplomatic entities via Outlook CVE-2023-23397.</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">UA</div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">DE</div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">FR</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-secondary">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+</div>
+<!-- LockBit Card -->
+<div class="bg-surface-container border border-outline-variant hover:border-secondary transition-colors group cursor-pointer">
+<div class="h-24 bg-surface-container-highest overflow-hidden relative">
+<div class="w-full h-full opacity-40 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A gritty, urban-tech digital art scene representing an e-crime organization. The palette is dominated by deep blacks and high-visibility neon yellow. Abstract lock mechanisms and breaking binary code fragments fill the frame. The lighting is harsh and directional, creating deep shadows that emphasize the aggressive, profit-driven nature of a ransomware syndicate." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBx7RixADRVaqS0TLU4s8FtRMyl5d53x48kFk4EXRBKk7PRq18B7Aa8G6nHY78g6E2diG0Ub1n1lhYxtzOqL5ZV-SmzeYhTj1L99a48txz0dH1v-vk8hrdMS4yz82N7WIqvEK1sojd6mQHtiVy8ha5l052mm7KpUuoJ452uKsGNaa0h2ZRwAfnACrpDJ9VhIa8tCLfFJMyFhExnh9ZN1cYgapkOjObGdvHO1nJKjQmRVUuQM2LfYhzOi0tFySaL1Dbn1pkwtFcUXxju')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-2 left-4">
+<div class="px-2 py-0.5 bg-suspicious text-black text-[10px] font-bold inline-block mb-1">E-CRIME / RaaS</div>
+<h3 class="font-headline-md text-headline-md text-text-primary">LockBit 3.0</h3>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-center mb-4">
+<span class="text-label-caps text-text-secondary">LOCKBIT SUPREMACY</span>
+<span class="text-label-caps text-safe">ESTABLISHED 2019</span>
+</div>
+<div class="space-y-4">
+<div>
+<p class="text-label-caps text-primary mb-1">PRIMARY TTPs</p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">Double Extortion</span>
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">StealBit Exfiltration</span>
+<span class="font-label-code text-body-sm px-2 py-1 bg-surface-container-low border border-outline-variant">AD Group Policies</span>
+</div>
+</div>
+<div>
+<p class="text-label-caps text-primary mb-1">RECENT ACTIVITY</p>
+<p class="text-body-sm text-on-surface-variant italic">Re-emerged with new C2 infrastructure after Operation Cronos disruptions.</p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">GB</div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">CA</div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-outline flex items-center justify-center text-[10px] font-bold">AU</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-secondary">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Placeholder Cards for Grid Density -->
+<div class="bg-surface-container border border-outline-variant opacity-60 p-4 flex flex-col justify-center items-center h-48 border-dashed">
+<span class="material-symbols-outlined text-4xl mb-2 text-outline">add_circle</span>
+<p class="font-label-caps text-text-secondary">REQUEST CUSTOM INTEL REPORT</p>
+</div>
+<div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-center items-center h-48 border-dashed group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-12 h-1 bg-outline-variant mb-4"></div>
+<div class="w-24 h-1 bg-outline-variant mb-4"></div>
+<p class="font-label-caps text-text-secondary uppercase">Expand Database</p>
+</div>
+<div class="bg-surface-container border border-outline-variant p-4 relative h-48 overflow-hidden">
+
+<div class="relative z-10 flex flex-col items-center justify-center h-full">
+<span class="material-symbols-outlined text-info mb-2">auto_awesome</span>
+<p class="font-label-caps text-info">AI Threat Synthesis Active</p>
+</div>
+</div>
+</div>
+<!-- Detailed Tactical Dossier (Recent Alert Mock) -->
+<section class="mt-gutter bg-surface-container border border-outline-variant p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-label-caps text-malicious mb-2 block">HIGH-FIDELITY INTELLIGENCE ALERT</span>
+<h2 class="font-display-lg text-display-lg text-text-primary">Tactical Dossier: BlackCat (ALPHV)</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="text-label-caps text-text-secondary">CONFIDENCE SCORE</p>
+<p class="font-title-sm text-safe">HIGH (94%)</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-outline-variant">verified_user</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-low p-4 border-l-4 border-secondary mb-6">
+<p class="text-body-md text-on-surface mb-4">
+                                BlackCat operates a sophisticated Ransomware-as-a-Service (RaaS) model. Written in Rust, it allows for high cross-platform compatibility (Windows, Linux, ESXi). Their operational focus has recently shifted toward triple-extortion: encryption, exfiltration, and DDoS.
+                            </p>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-label-caps text-primary mb-2">INFRASTRUCTURE NODES</p>
+<ul class="font-label-code text-body-sm space-y-1">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-malicious rounded-full"></span> 185.220.101[.]44</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-malicious rounded-full"></span> alpha-vm-nodes[.]onion</li>
+</ul>
+</div>
+<div>
+<p class="text-label-caps text-primary mb-2">VICTIMOLOGY</p>
+<p class="text-body-sm text-on-surface-variant">Healthcare, Energy, Critical Manufacturing</p>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary font-label-caps px-6 py-2 rounded-sm flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">download</span> DOWNLOAD STIX 2.1 FEED
+                            </button>
+<button class="bg-transparent border border-outline text-on-surface font-label-caps px-6 py-2 rounded-sm flex items-center gap-2 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span> VIEW FULL TTP MAPPING
+                            </button>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-surface-container-highest p-4 border border-outline-variant">
+<h4 class="font-label-caps text-text-primary mb-4">MITRE ATT&amp;CK® COVERAGE</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] font-bold mb-1">
+<span>RESOURCE DEVELOPMENT</span>
+<span>85%</span>
+</div>
+<div class="h-1 bg-surface-container-low w-full">
+<div class="h-1 bg-secondary" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold mb-1">
+<span>INITIAL ACCESS</span>
+<span>92%</span>
+</div>
+<div class="h-1 bg-surface-container-low w-full">
+<div class="h-1 bg-secondary" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold mb-1">
+<span>EXFILTRATION</span>
+<span>78%</span>
+</div>
+<div class="h-1 bg-surface-container-low w-full">
+<div class="h-1 bg-secondary" style="width: 78%"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 p-3 bg-surface-container rounded border border-outline-variant">
+<p class="text-[10px] text-text-secondary leading-tight">Last updated: Oct 24, 2023 - 14:22 UTC via Sentinel Global Intelligence Network (SGIN)</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Floating AI Terminal Action -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="w-14 h-14 rounded-full bg-secondary shadow-lg flex items-center justify-center text-on-secondary hover:scale-110 transition-transform active:scale-95 group relative">
+<span class="material-symbols-outlined text-3xl" data-icon="psychology">psychology</span>
+<div class="absolute -top-12 right-0 bg-surface-elevated px-3 py-1 rounded border border-outline shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+<span class="text-label-caps text-text-primary">Query Threat Intel AI</span>
+</div>
+</button>
+</div>
+<script>
+        // Micro-interactions for the pulse bars
+        const bars = document.querySelectorAll('.pulse-bar');
+        bars.forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.style.filter = 'brightness(1.5) drop-shadow(0 0 5px #F5454B)';
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.style.filter = 'none';
+            });
+        });
+
+        // Simple tab switching logic simulation
+        const navItems = document.querySelectorAll('nav a');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                navItems.forEach(i => i.classList.remove('bg-surface-container-highest', 'text-text-primary', 'border-l-4', 'border-secondary'));
+                navItems.forEach(i => i.classList.add('text-text-secondary'));
+                
+                item.classList.remove('text-text-secondary');
+                item.classList.add('bg-surface-container-highest', 'text-text-primary', 'border-l-4', 'border-secondary');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sentinel Core | AI Threat Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-subtle { animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        .code-container {
+            background: linear-gradient(135deg, #1c1b1b 0%, #131313 100%);
+            border-left: 2px solid #c8c5cc;
+        }
+
+        .threat-glow-malicious {
+            box-shadow: 0 0 10px -2px rgba(245, 69, 75, 0.4);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#e5e2e1",
+                      "surface-container-highest": "#353535",
+                      "surface-tint": "#c8c5cc",
+                      "inverse-primary": "#5e5e63",
+                      "on-primary-fixed-variant": "#47464c",
+                      "on-tertiary-container": "#958b83",
+                      "on-secondary-fixed": "#410005",
+                      "surface-variant": "#353535",
+                      "tertiary": "#d0c5bb",
+                      "error-container": "#93000a",
+                      "secondary": "#ffb3af",
+                      "background": "#131313",
+                      "tertiary-fixed-dim": "#d0c5bb",
+                      "surface-bright": "#393939",
+                      "outline": "#919095",
+                      "primary-fixed": "#e4e1e8",
+                      "on-secondary-container": "#ffb3af",
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary-fixed-dim": "#ffb3af",
+                      "surface-container-high": "#2a2a2a",
+                      "on-secondary-fixed-variant": "#930018",
+                      "on-secondary": "#68000e",
+                      "on-primary-container": "#8e8d93",
+                      "inverse-on-surface": "#313030",
+                      "on-error-container": "#ffdad6",
+                      "malicious": "#F5454B",
+                      "on-tertiary": "#362f29",
+                      "inverse-surface": "#e5e2e1",
+                      "text-secondary": "#A6A6A6",
+                      "error": "#ffb4ab",
+                      "info": "#00B8D9",
+                      "primary": "#c8c5cc",
+                      "tertiary-fixed": "#ece0d7",
+                      "on-tertiary-fixed": "#201b15",
+                      "tertiary-container": "#2b251f",
+                      "primary-fixed-dim": "#c8c5cc",
+                      "on-primary-fixed": "#1b1b20",
+                      "safe": "#36B37E",
+                      "secondary-container": "#a9001e",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-dim": "#131313",
+                      "on-primary": "#303035",
+                      "on-surface": "#e5e2e1",
+                      "secondary-fixed": "#ffdad7",
+                      "on-tertiary-fixed-variant": "#4d453f",
+                      "primary-container": "#26262b",
+                      "on-error": "#690005",
+                      "outline-variant": "#47464b",
+                      "suspicious": "#FFAB00",
+                      "text-primary": "#FFFFFF",
+                      "surface": "#131313",
+                      "surface-container": "#20201f",
+                      "surface-elevated": "#2E2E33",
+                      "on-surface-variant": "#c8c5cb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "row-height-standard": "48px",
+                      "row-height-dense": "32px",
+                      "container-margin": "24px",
+                      "unit": "4px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Hanken Grotesk"],
+                      "label-caps": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "label-code": ["JetBrains Mono"],
+                      "body-md": ["Hanken Grotesk"],
+                      "title-sm": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-code": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-4 bg-surface-dim border-r border-outline-variant w-64 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md text-text-primary">Sentinel Core</h1>
+<p class="font-label-caps text-label-caps text-text-secondary">SOC Tier 3</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard -->
+<div class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high transition-all cursor-pointer duration-150 ease-in-out group">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</div>
+<!-- Research -->
+<div class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high transition-all cursor-pointer duration-150 ease-in-out group">
+<span class="material-symbols-outlined mr-3">search_insights</span>
+<span class="font-label-caps text-label-caps">Research</span>
+</div>
+<!-- Threat Groups -->
+<div class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high transition-all cursor-pointer duration-150 ease-in-out group">
+<span class="material-symbols-outlined mr-3">groups</span>
+<span class="font-label-caps text-label-caps">Threat Groups</span>
+</div>
+<!-- Archive -->
+<div class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high transition-all cursor-pointer duration-150 ease-in-out group">
+<span class="material-symbols-outlined mr-3">archive</span>
+<span class="font-label-caps text-label-caps">Archive</span>
+</div>
+<!-- AI Assistant (Active) -->
+<div class="flex items-center px-6 py-3 bg-surface-container-highest text-text-primary border-l-4 border-secondary transition-all cursor-pointer duration-150 ease-in-out">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-caps text-label-caps">AI Assistant</span>
+</div>
+<!-- Settings -->
+<div class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high transition-all cursor-pointer duration-150 ease-in-out group">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</div>
+</nav>
+<div class="mt-auto px-6 space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded border border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-xs">SO</div>
+<div class="overflow-hidden">
+<p class="font-label-caps text-label-caps text-text-primary truncate">System Operator</p>
+<p class="text-[10px] text-text-secondary uppercase tracking-widest">Active Session</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center text-text-secondary hover:text-on-surface-variant cursor-pointer py-1">
+<span class="material-symbols-outlined text-sm mr-2">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</div>
+<div class="flex items-center text-text-secondary hover:text-on-surface-variant cursor-pointer py-1">
+<span class="material-symbols-outlined text-sm mr-2">terminal</span>
+<span class="font-label-caps text-label-caps">Logs</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col relative">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex items-center justify-between px-gutter w-full sticky top-0 z-50 bg-surface-container border-b border-outline-variant h-row-height-standard">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md text-primary uppercase tracking-tighter">AI Threat Assistant</span>
+<div class="h-4 w-px bg-outline-variant"></div>
+<span class="font-label-code text-label-code text-secondary">MODEL: SENTINEL-V4.2.0</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 hover:bg-surface-bright transition-colors p-2 rounded">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-malicious rounded-full border border-surface-container"></span>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 hover:bg-surface-bright transition-colors p-2 rounded">sensors</span>
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 hover:bg-surface-bright transition-colors p-2 rounded">account_circle</span>
+</div>
+</header>
+<!-- Main Workspace -->
+<section class="flex-1 flex overflow-hidden">
+<!-- Center: Chat Interface -->
+<div class="flex-1 flex flex-col border-r border-outline-variant bg-background">
+<!-- Chat Feed -->
+<div class="flex-1 overflow-y-auto p-gutter space-y-gutter scrollbar-hide">
+<!-- System Message -->
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded bg-primary-container border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-sm">psychology</span>
+</div>
+<div class="max-w-[85%] space-y-4">
+<div class="p-4 bg-surface-container border border-outline-variant rounded-lg">
+<p class="font-title-sm text-title-sm text-text-primary mb-2">Analysis Report: Node Theta-7</p>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+                                    I have concluded the deep forensic analysis of node <span class="text-primary font-label-code">Theta-7</span> (IP: 192.168.4.112). 
+                                    The behavioral footprint indicates an active credential harvesting attempt followed by lateral movement staging.
+                                </p>
+</div>
+<!-- Code Block / Technical Analysis -->
+<div class="code-container p-4 rounded border border-outline-variant font-label-code text-label-code overflow-x-auto">
+<div class="flex justify-between items-center mb-2 pb-2 border-b border-outline-variant/30">
+<span class="text-text-secondary opacity-50 uppercase">Forensic_Log_Export.sh</span>
+<span class="text-info">SHELL</span>
+</div>
+<div class="text-on-surface-variant">
+<span class="text-secondary">$</span> sentinel investigate --node theta-7 --depth intensive<br/>
+<span class="text-text-secondary">[INFO]</span> Initializing correlation engine...<br/>
+<span class="text-text-secondary">[WARN]</span> Detected anomalous PowerShell execution (PID: 8842)<br/>
+<span class="text-malicious">[CRIT]</span> Hash match found in Malicious DB: <span class="underline">4a21...eb89</span><br/>
+<span class="text-safe">[DONE]</span> 4 correlated MITRE patterns identified.
+                                </div>
+</div>
+<!-- MITRE Cards -->
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-elevated border border-outline-variant rounded hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-label-caps text-secondary">T1059.001</span>
+<span class="material-symbols-outlined text-xs text-text-secondary group-hover:text-primary">arrow_outward</span>
+</div>
+<p class="font-title-sm text-[13px] text-text-primary">PowerShell Execution</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Execution through command interpreter.</p>
+</div>
+<div class="p-3 bg-surface-elevated border border-outline-variant rounded hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-label-caps text-secondary">T1003.001</span>
+<span class="material-symbols-outlined text-xs text-text-secondary group-hover:text-primary">arrow_outward</span>
+</div>
+<p class="font-title-sm text-[13px] text-text-primary">LSASS Memory</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Credential dumping for privilege escalation.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start gap-4 justify-end">
+<div class="max-w-[70%] bg-primary-container border border-outline-variant p-4 rounded-lg">
+<p class="font-body-md text-body-md text-on-surface">
+                                Identify any known C2 infrastructure overlapping with these hash signatures. Focus on APT-41 or FIN7 clusters.
+                            </p>
+</div>
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-text-primary text-sm">person</span>
+</div>
+</div>
+<!-- AI Processing State -->
+<div class="flex items-center gap-3 px-12 py-2">
+<div class="flex gap-1">
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0s"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+</div>
+<span class="font-label-caps text-label-caps text-text-secondary italic">Querying Intelligence Repositories...</span>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-gutter border-t border-outline-variant bg-surface-container-low">
+<div class="relative">
+<textarea class="w-full bg-background border border-outline-variant rounded-lg p-4 pr-32 font-body-md text-on-surface focus:border-primary focus:ring-0 resize-none h-24 scrollbar-hide" placeholder="Query the swarm intelligence or issue a node command..."></textarea>
+<div class="absolute bottom-3 right-3 flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-high border border-outline-variant rounded font-label-caps text-label-caps text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">attach_file</span>
+                                ATTACH
+                            </button>
+<button class="flex items-center gap-2 px-4 py-1.5 bg-secondary text-on-secondary rounded font-label-caps text-label-caps font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">send</span>
+                                ANALYZE
+                            </button>
+</div>
+</div>
+<div class="mt-3 flex items-center gap-4 text-xs text-text-secondary font-label-code">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-safe"></span> SYNCED</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bolt</span> PRIORITY: HIGH</span>
+<span class="ml-auto opacity-50">Press ⌘+Enter to Submit</span>
+</div>
+</div>
+</div>
+<!-- Right: Knowledge Context Sidebar -->
+<aside class="w-80 bg-surface-dim flex flex-col border-l border-outline-variant">
+<!-- Section 1: Active Entity Focus -->
+<div class="p-gutter border-b border-outline-variant">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-caps text-label-caps text-text-secondary">Active Entity Focus</h2>
+<span class="px-2 py-0.5 bg-error-container text-error text-[10px] font-bold rounded uppercase">Malicious</span>
+</div>
+<div class="flex items-center gap-4 p-3 bg-surface-container rounded border border-outline-variant threat-glow-malicious">
+<div class="w-12 h-12 bg-surface-bright rounded flex items-center justify-center text-malicious">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+</div>
+<div>
+<p class="font-title-sm text-title-sm text-text-primary">Theta-7</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Workstation / Windows</p>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div class="p-2 bg-surface-container-low rounded border border-outline-variant text-center">
+<p class="text-[10px] text-text-secondary uppercase">Severity</p>
+<p class="font-headline-md text-malicious">9.2</p>
+</div>
+<div class="p-2 bg-surface-container-low rounded border border-outline-variant text-center">
+<p class="text-[10px] text-text-secondary uppercase">Confidence</p>
+<p class="font-headline-md text-info">98%</p>
+</div>
+</div>
+</div>
+<!-- Section 2: Relational Graph (Placeholder/Simulation) -->
+<div class="p-gutter border-b border-outline-variant flex-1 overflow-hidden flex flex-col">
+<h2 class="font-label-caps text-label-caps text-text-secondary mb-4">Relational Graph</h2>
+<div class="flex-1 relative rounded border border-outline-variant bg-surface-container-lowest overflow-hidden">
+<!-- Simulated Graph Nodes -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative w-48 h-48">
+<!-- Center -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-malicious flex items-center justify-center animate-pulse-subtle z-10">
+<span class="material-symbols-outlined text-white text-sm">warning</span>
+</div>
+<!-- Orbitting -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-[10px] font-bold text-on-primary">DC1</div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-[10px] font-bold text-on-primary">EX0</div>
+<div class="absolute top-1/2 left-0 -translate-y-1/2 w-6 h-6 rounded-full bg-suspicious flex items-center justify-center text-[10px] font-bold text-on-background">GW1</div>
+<div class="absolute top-1/2 right-0 -translate-y-1/2 w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-[10px] font-bold text-on-secondary">DB5</div>
+<!-- Connecting Lines (SVG Overlay) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none stroke-outline-variant/30" stroke-dasharray="2 2" stroke-width="1">
+<line x1="96" x2="96" y1="96" y2="24"></line>
+<line x1="96" x2="96" y1="96" y2="168"></line>
+<line x1="96" x2="24" y1="96" y2="96"></line>
+<line x1="96" x2="168" y1="96" y2="96"></line>
+</svg>
+</div>
+</div>
+<div class="absolute bottom-2 left-2 text-[10px] font-label-code text-text-secondary opacity-50">GRAPH_V3_LIVE</div>
+</div>
+</div>
+<!-- Section 3: Intelligence Overlaps -->
+<div class="p-gutter">
+<h2 class="font-label-caps text-label-caps text-text-secondary mb-4">Intelligence Overlaps</h2>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 bg-malicious"></div>
+<div>
+<p class="font-body-sm text-[13px] text-text-primary">APT-41 "Double Dragon"</p>
+<p class="text-[10px] text-text-secondary">Signature Match: 84%</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 bg-suspicious"></div>
+<div>
+<p class="font-body-sm text-[13px] text-text-primary">FIN7 Staging Tools</p>
+<p class="text-[10px] text-text-secondary">TTP Overlap: 62%</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 bg-info"></div>
+<div>
+<p class="font-body-sm text-[13px] text-text-primary">Standard Admin Activity</p>
+<p class="text-[10px] text-text-secondary">Baseline Match: 12%</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-outline-variant hover:bg-surface-bright rounded font-label-caps text-label-caps text-text-primary transition-all">
+                        VIEW FULL LINEAGE
+                    </button>
+</div>
+</aside>
+</section>
+</main>
+<!-- UI Overlay Atmospheric Elements -->
+<div class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/20 via-malicious/20 to-primary/20 pointer-events-none opacity-50"></div>
+<script>
+        // Micro-interaction for code block copy or similar logic could go here
+        console.log('Sentinel Core AI Assistant Loaded.');
+        
+        // Example of a quick visual update to the "Thinking" dots
+        const dots = document.querySelectorAll('.animate-bounce');
+        let colorIdx = 0;
+        const colors = ['#c8c5cc', '#F5454B', '#00B8D9'];
+        
+        setInterval(() => {
+            dots.forEach(dot => {
+                dot.style.backgroundColor = colors[colorIdx];
+            });
+            colorIdx = (colorIdx + 1) % colors.length;
+        }, 2000);
+    </script>
+</body></html>
